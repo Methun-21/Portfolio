@@ -13,6 +13,8 @@ import {
   BookOpen,
   Briefcase,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Copy,
   Cpu,
@@ -47,6 +49,12 @@ import {
 } from "./data/portfolio";
 
 const CATEGORIES: ProjectCategory[] = ["All", "ML & AI", "Systems", "iOS", "Full-Stack"];
+const NAV_LINKS = [
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "credentials", label: "Credentials" },
+  { id: "contact", label: "Contact" },
+];
 
 function getProjectIcon(id: string) {
   const cls = "w-5 h-5";
@@ -75,7 +83,7 @@ function accentClasses(accent: ProjectItem["accent"]) {
       pill: "bg-amber-500/10 text-amber-300 border-amber-500/35",
       glow: "from-amber-500/25 via-orange-500/8 to-transparent",
       bar: "bg-amber-400",
-      spot: "rgba(245, 158, 11, 0.18)",
+      spot: "rgba(245, 158, 11, 0.2)",
     };
   }
   if (accent === "sky") {
@@ -84,7 +92,7 @@ function accentClasses(accent: ProjectItem["accent"]) {
       pill: "bg-sky-500/10 text-sky-300 border-sky-500/35",
       glow: "from-sky-500/25 via-cyan-500/8 to-transparent",
       bar: "bg-sky-400",
-      spot: "rgba(56, 189, 248, 0.18)",
+      spot: "rgba(56, 189, 248, 0.2)",
     };
   }
   return {
@@ -92,8 +100,67 @@ function accentClasses(accent: ProjectItem["accent"]) {
     pill: "bg-teal-500/10 text-teal-300 border-teal-500/35",
     glow: "from-teal-500/25 via-emerald-500/8 to-transparent",
     bar: "bg-teal-400",
-    spot: "rgba(20, 184, 166, 0.18)",
+    spot: "rgba(20, 184, 166, 0.2)",
   };
+}
+
+function IntroCurtain({ done }: { done: boolean }) {
+  return (
+    <AnimatePresence>
+      {!done && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ y: "-100%", transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] } }}
+          className="fixed inset-0 z-[200] bg-[#06090E] flex flex-col items-center justify-center gap-6"
+          aria-hidden="true"
+        >
+          <motion.svg
+            viewBox="0 0 120 120"
+            className="w-20 h-20"
+            initial={{ rotate: -40, scale: 0.7, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <defs>
+              <linearGradient id="preGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FDE68A" />
+                <stop offset="50%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#2DD4BF" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="60,10 103,35 103,85 60,110 17,85 17,35"
+              fill="#0D1117"
+              stroke="url(#preGrad)"
+              strokeWidth="4"
+            />
+            <text
+              x="60"
+              y="69"
+              textAnchor="middle"
+              className="font-mono-code"
+              fontSize="28"
+              fontWeight="800"
+              fill="url(#preGrad)"
+            >
+              M
+            </text>
+          </motion.svg>
+          <div className="w-44 h-[2px] rounded-full bg-slate-800 overflow-hidden">
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: "0%" }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full w-full bg-gradient-to-r from-teal-400 via-amber-400 to-teal-400"
+            />
+          </div>
+          <span className="font-mono-code text-[11px] tracking-[0.35em] text-slate-400 uppercase">
+            Methunraj A
+          </span>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 function CountUp({
@@ -130,105 +197,144 @@ function CountUp({
 }
 
 function QuantumEmblem() {
+  const [overdrive, setOverdrive] = useState(false);
+  const [pulseCount, setPulseCount] = useState(0);
+
+  const trigger = () => {
+    setOverdrive((v) => !v);
+    setPulseCount((c) => c + 1);
+  };
+
   return (
-    <div className="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 mx-auto select-none">
-      {/* Floating live tech chips */}
-      <span className="float-chip-1 absolute top-3 -left-2 sm:-left-4 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/45 text-amber-200 backdrop-blur-md shadow-lg shadow-amber-500/10">
-        Python
-      </span>
-      <span className="float-chip-2 absolute top-14 -right-3 sm:-right-5 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/45 text-teal-200 backdrop-blur-md shadow-lg shadow-teal-500/10">
-        SwiftUI
-      </span>
-      <span className="float-chip-3 absolute bottom-6 left-2 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-600/70 text-slate-200 backdrop-blur-md shadow-lg">
-        PyTorch
-      </span>
+    <div className="relative flex flex-col items-center">
+      <button
+        type="button"
+        onClick={trigger}
+        title="Click to toggle quantum overdrive"
+        className="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 mx-auto select-none cursor-pointer group focus:outline-none"
+      >
+        <AnimatePresence>
+          {pulseCount > 0 && (
+            <motion.span
+              key={pulseCount}
+              initial={{ scale: 0.4, opacity: 0.8 }}
+              animate={{ scale: 1.65, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.75, ease: "easeOut" }}
+              className="absolute w-36 h-36 rounded-full border-2 border-amber-400 pointer-events-none"
+            />
+          )}
+        </AnimatePresence>
 
-      <svg viewBox="0 0 240 240" className="w-full h-full drop-shadow-[0_0_28px_rgba(245,158,11,0.2)]" aria-hidden="true">
-        <defs>
-          <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FDE68A" />
-            <stop offset="50%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#2DD4BF" />
-          </linearGradient>
-          <linearGradient id="orbA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#14B8A6" stopOpacity="0.2" />
-          </linearGradient>
-          <linearGradient id="orbB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
+        {/* Floating live tech chips */}
+        <span className="float-chip-1 absolute top-3 -left-1 sm:-left-3 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/45 text-amber-200 backdrop-blur-md shadow-lg shadow-amber-500/10">
+          Python
+        </span>
+        <span className="float-chip-2 absolute top-14 -right-2 sm:-right-4 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/45 text-teal-200 backdrop-blur-md shadow-lg shadow-teal-500/10">
+          SwiftUI
+        </span>
+        <span className="float-chip-3 absolute bottom-6 left-2 z-20 font-mono-code text-[10.5px] font-semibold px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-600/70 text-slate-200 backdrop-blur-md shadow-lg">
+          PyTorch
+        </span>
 
-        <circle
-          cx="120"
-          cy="120"
-          r="102"
-          fill="none"
-          stroke="rgba(148,163,184,0.24)"
-          strokeWidth="1"
-          strokeDasharray="4 8"
-          className="orbit-cw"
-        />
-
-        <g className="orbit-cw">
-          <ellipse
-            cx="120"
-            cy="120"
-            rx="94"
-            ry="38"
-            fill="none"
-            stroke="url(#orbA)"
-            strokeWidth="2"
-            transform="rotate(-24 120 120)"
-          />
-          <circle cx="206" cy="88" r="4.5" fill="#FDE68A" />
-        </g>
-
-        <g className="orbit-ccw">
-          <ellipse
-            cx="120"
-            cy="120"
-            rx="94"
-            ry="38"
-            fill="none"
-            stroke="url(#orbB)"
-            strokeWidth="2"
-            transform="rotate(34 120 120)"
-          />
-          <circle cx="42" cy="162" r="4.5" fill="#2DD4BF" />
-        </g>
-
-        <motion.g
-          animate={{ scale: [1, 1.045, 1] }}
-          transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-          style={{ transformOrigin: "120px 120px" }}
+        <svg
+          viewBox="0 0 240 240"
+          className={`w-full h-full transition-all duration-500 ${
+            overdrive
+              ? "drop-shadow-[0_0_40px_rgba(20,184,166,0.45)] scale-105"
+              : "drop-shadow-[0_0_26px_rgba(245,158,11,0.22)] group-hover:scale-[1.03]"
+          }`}
+          aria-hidden="true"
         >
-          <polygon
-            points="120,74 160,97 160,143 120,166 80,143 80,97"
-            fill="#0D1117"
-            stroke="url(#hexGrad)"
-            strokeWidth="2.6"
-          />
-          <polygon
-            points="120,87 149,103.5 149,136.5 120,153 91,136.5 91,103.5"
+          <defs>
+            <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FDE68A" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#2DD4BF" />
+            </linearGradient>
+            <linearGradient id="orbA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#14B8A6" stopOpacity="0.2" />
+            </linearGradient>
+            <linearGradient id="orbB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          <circle
+            cx="120"
+            cy="120"
+            r="102"
             fill="none"
-            stroke="rgba(20,184,166,0.45)"
-            strokeWidth="1.2"
+            stroke="rgba(148,163,184,0.24)"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+            className={overdrive ? "orbit-cw-fast" : "orbit-cw"}
           />
-          <text
-            x="120"
-            y="129"
-            textAnchor="middle"
-            className="font-mono-code"
-            fontSize="24"
-            fontWeight="700"
-            fill="url(#hexGrad)"
+
+          <g className={overdrive ? "orbit-cw-fast" : "orbit-cw"}>
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="94"
+              ry="38"
+              fill="none"
+              stroke="url(#orbA)"
+              strokeWidth="2.2"
+              transform="rotate(-24 120 120)"
+            />
+            <circle cx="206" cy="88" r="4.5" fill="#FDE68A" />
+          </g>
+
+          <g className={overdrive ? "orbit-ccw-fast" : "orbit-ccw"}>
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="94"
+              ry="38"
+              fill="none"
+              stroke="url(#orbB)"
+              strokeWidth="2.2"
+              transform="rotate(34 120 120)"
+            />
+            <circle cx="42" cy="162" r="4.5" fill="#2DD4BF" />
+          </g>
+
+          <motion.g
+            animate={{ scale: overdrive ? [1, 1.09, 1] : [1, 1.04, 1] }}
+            transition={{ duration: overdrive ? 1.1 : 3.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "120px 120px" }}
           >
-            &lt;/&gt;
-          </text>
-        </motion.g>
-      </svg>
+            <polygon
+              points="120,74 160,97 160,143 120,166 80,143 80,97"
+              fill="#0D1117"
+              stroke="url(#hexGrad)"
+              strokeWidth="2.6"
+            />
+            <polygon
+              points="120,87 149,103.5 149,136.5 120,153 91,136.5 91,103.5"
+              fill="none"
+              stroke={overdrive ? "rgba(245,158,11,0.75)" : "rgba(20,184,166,0.45)"}
+              strokeWidth="1.2"
+            />
+            <text
+              x="120"
+              y="129"
+              textAnchor="middle"
+              className="font-mono-code"
+              fontSize="24"
+              fontWeight="700"
+              fill="url(#hexGrad)"
+            >
+              &lt;/&gt;
+            </text>
+          </motion.g>
+        </svg>
+      </button>
+      <span className="font-mono-code text-[10px] tracking-[0.2em] uppercase text-slate-500 -mt-2 mb-3">
+        {overdrive ? "⚡ overdrive active · click to chill" : "click core to energize"}
+      </span>
     </div>
   );
 }
@@ -271,18 +377,27 @@ function TechMarquee() {
 function ProjectModal({
   project,
   onClose,
+  onStep,
 }: {
   project: ProjectItem | null;
   onClose: () => void;
+  onStep: (dir: -1 | 1) => void;
 }) {
   useEffect(() => {
     if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onStep(1);
+      if (e.key === "ArrowLeft") onStep(-1);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [project, onClose]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose, onStep]);
 
   return (
     <AnimatePresence>
@@ -292,43 +407,51 @@ function ProjectModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={project.title}
         >
           <motion.div
+            key={project.id}
             initial={{ opacity: 0, scale: 0.92, y: 22 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 14 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl rounded-3xl obsidian-card p-6 sm:p-8 border border-slate-700/70 overflow-hidden"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl obsidian-card p-6 sm:p-8 border border-slate-700/70"
           >
             <div
-              className={`absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br ${accentClasses(project.accent).glow} blur-3xl pointer-events-none`}
+              className={`absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br ${accentClasses(project.accent).glow} blur-3xl pointer-events-none z-0`}
             />
 
-            <button
-              onClick={onClose}
-              aria-label="Close modal"
-              className="absolute top-5 right-5 p-2 rounded-full border border-slate-700/60 bg-slate-900/80 text-slate-400 hover:text-white hover:border-amber-400/50 transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/70">
+            {/* Top bar with explicit z-30 close button (guaranteed clickable!) */}
+            <div className="relative z-30 flex items-center justify-between gap-3 mb-5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/70 shrink-0">
                   {getProjectIcon(project.id)}
                 </div>
                 <span
-                  className={`font-mono-code text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full border ${accentClasses(project.accent).pill}`}
+                  className={`font-mono-code text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full border truncate ${accentClasses(project.accent).pill}`}
                 >
                   {project.badge}
                 </span>
               </div>
 
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClose();
+                }}
+                aria-label="Close modal"
+                className="shrink-0 w-9 h-9 rounded-full border border-slate-600/80 bg-slate-900 text-slate-200 hover:text-white hover:bg-amber-500/20 hover:border-amber-400/70 flex items-center justify-center transition-all cursor-pointer active:scale-90"
+              >
+                <X className="w-4 h-4 pointer-events-none" />
+              </button>
+            </div>
+
+            <div className="relative z-10">
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 {project.title}
               </h3>
@@ -363,25 +486,49 @@ function ProjectModal({
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-slate-800/80">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 text-[#06090E] font-semibold text-sm hover:bg-amber-300 transition-colors"
-                >
-                  <Github className="w-4 h-4" /> View Source
-                </a>
-                {project.live && (
+              <div className="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-800/80">
+                <div className="flex flex-wrap gap-3">
                   <a
-                    href={project.live}
+                    href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-teal-500/40 bg-teal-500/10 text-teal-300 font-semibold text-sm hover:bg-teal-500/20 transition-colors"
+                    className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 text-[#06090E] font-semibold text-sm hover:bg-amber-300 transition-colors"
                   >
-                    <ExternalLink className="w-4 h-4" /> Live Demo
+                    <Github className="w-4 h-4" /> View Source
                   </a>
-                )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-teal-500/40 bg-teal-500/10 text-teal-300 font-semibold text-sm hover:bg-teal-500/20 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" /> Live Demo
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onStep(-1)}
+                    aria-label="Previous project"
+                    className="p-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-amber-300 hover:border-amber-400/50 transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="font-mono-code text-[11px] text-slate-400 px-1">
+                    {project.index} / 0{PROJECTS.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onStep(1)}
+                    aria-label="Next project"
+                    className="p-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-amber-300 hover:border-amber-400/50 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -392,22 +539,32 @@ function ProjectModal({
 }
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSection, setActiveSection] = useState<string>("work");
   const [copied, setCopied] = useState(false);
+  const [copyPulse, setCopyPulse] = useState(0);
   const [roleIdx, setRoleIdx] = useState(0);
 
-  // Scroll progress bar & hero parallax
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
-  const heroCardY = useTransform(scrollYProgress, [0, 0.3], [0, -34]);
+  const heroCardY = useTransform(scrollYProgress, [0, 0.3], [0, -38]);
+  const ghostY1 = useTransform(scrollYProgress, [0.1, 0.5], [24, -24]);
+  const ghostY2 = useTransform(scrollYProgress, [0.35, 0.75], [24, -24]);
 
-  // Smooth global cursor spotlight
   const cursorX = useMotionValue(-600);
   const cursorY = useMotionValue(-600);
   const smoothX = useSpring(cursorX, { stiffness: 90, damping: 22 });
   const smoothY = useSpring(cursorY, { stiffness: 90, damping: 22 });
 
+  // Fast curtain intro (~0.85s)
+  useEffect(() => {
+    const t = setTimeout(() => setIntroDone(true), 820);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Cursor spotlight
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       cursorX.set(e.clientX - 240);
@@ -417,11 +574,31 @@ export default function App() {
     return () => window.removeEventListener("mousemove", onMove);
   }, [cursorX, cursorY]);
 
+  // Rotating hero role
   useEffect(() => {
     const id = setInterval(() => {
       setRoleIdx((i) => (i + 1) % ROTATING_ROLES.length);
-    }, 2800);
+    }, 2600);
     return () => clearInterval(id);
+  }, []);
+
+  // Scroll-spy for active nav pill
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    NAV_LINKS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   const filteredProjects =
@@ -429,10 +606,18 @@ export default function App() {
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeCategory);
 
+  const handleStepProject = (dir: -1 | 1) => {
+    if (!selectedProject) return;
+    const idx = PROJECTS.findIndex((p) => p.id === selectedProject.id);
+    const next = (idx + dir + PROJECTS.length) % PROJECTS.length;
+    setSelectedProject(PROJECTS[next]);
+  };
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      setCopyPulse((c) => c + 1);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
@@ -441,13 +626,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative bg-[#06090E] text-slate-50 overflow-x-clip">
+      <IntroCurtain done={introDone} />
+
       {/* Top Neon Scroll Progress Bar */}
       <motion.div
         style={{ scaleX, transformOrigin: "0% 50%" }}
-        className="fixed top-0 left-0 right-0 h-[2.5px] z-[80] bg-gradient-to-r from-teal-400 via-amber-400 to-teal-400"
+        className="fixed top-0 left-0 right-0 h-[2.5px] z-[90] bg-gradient-to-r from-teal-400 via-amber-400 to-teal-400"
       />
 
-      {/* Ambient background, grain & interactive neural particle canvas */}
+      {/* Ambient background, grain & interactive click-burst particle canvas */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="ambient-orb ambient-amber" />
         <div className="ambient-orb ambient-teal" />
@@ -456,19 +643,19 @@ export default function App() {
         <div className="absolute inset-0 noise-overlay" />
         <motion.div
           style={{ x: smoothX, y: smoothY }}
-          className="hidden md:block absolute w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.09)_0%,rgba(20,184,166,0.04)_40%,transparent_70%)] blur-2xl"
+          className="hidden md:block absolute w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.1)_0%,rgba(20,184,166,0.05)_40%,transparent_70%)] blur-2xl"
         />
       </div>
       <ParticleField />
 
-      {/* Floating Header */}
+      {/* Floating Scroll-Spy Header */}
       <motion.header
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-4 sm:top-6 inset-x-0 z-50 px-4 flex justify-center"
       >
-        <nav className="w-full max-w-4xl px-5 sm:px-6 py-3 rounded-full bg-[#0D1117]/75 backdrop-blur-xl border border-slate-700/50 shadow-2xl shadow-black/60 flex items-center justify-between gap-4">
+        <nav className="w-full max-w-4xl px-5 sm:px-6 py-2.5 rounded-full bg-[#0D1117]/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl shadow-black/60 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2.5 group">
             <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-teal-400 text-[#06090E] font-mono-code font-bold text-xs flex items-center justify-center group-hover:rotate-12 group-hover:scale-105 transition-transform">
               M
@@ -478,11 +665,28 @@ export default function App() {
             </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-7 font-mono-code text-[11px] uppercase tracking-[0.18em] text-slate-400">
-            <a href="#work" className="hover:text-amber-300 transition-colors">Work</a>
-            <a href="#experience" className="hover:text-amber-300 transition-colors">Experience</a>
-            <a href="#credentials" className="hover:text-amber-300 transition-colors">Credentials</a>
-            <a href="#contact" className="hover:text-amber-300 transition-colors">Contact</a>
+          <div className="hidden md:flex items-center gap-1 font-mono-code text-[11px] uppercase tracking-[0.16em]">
+            {NAV_LINKS.map((link) => {
+              const isAct = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors ${
+                    isAct ? "text-amber-300" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {isAct && (
+                    <motion.span
+                      layoutId="navActivePill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-amber-400/12 border border-amber-400/35"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </a>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-2">
@@ -522,7 +726,7 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.72 }}
               className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 mb-6 backdrop-blur-md"
             >
               <span className="relative flex h-2 w-2">
@@ -535,13 +739,12 @@ export default function App() {
               </span>
             </motion.div>
 
-            {/* Staggered masked headline */}
             <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.6rem] font-bold tracking-tight leading-[1.02]">
               <span className="block overflow-hidden">
                 <motion.span
-                  initial={{ y: "100%" }}
+                  initial={{ y: "105%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.65, delay: 0.78, ease: [0.22, 1, 0.36, 1] }}
                   className="block text-white"
                 >
                   {PROFILE.name}
@@ -549,9 +752,9 @@ export default function App() {
               </span>
               <span className="block overflow-hidden mt-1">
                 <motion.span
-                  initial={{ y: "100%" }}
+                  initial={{ y: "105%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
                   className="block bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-amber-400 to-teal-300 animated-gradient-text"
                 >
                   Intelligence that ships.
@@ -559,7 +762,6 @@ export default function App() {
               </span>
             </h1>
 
-            {/* Sliding rotating role switcher */}
             <div className="mt-6 h-8 overflow-hidden flex items-center gap-2.5 font-mono-code text-sm sm:text-base text-slate-300">
               <span className="text-amber-400 font-semibold">&gt;_</span>
               <AnimatePresence mode="wait">
@@ -579,7 +781,7 @@ export default function App() {
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 1.0 }}
               className="text-slate-400 mt-4 leading-relaxed max-w-xl text-sm sm:text-base"
             >
               {PROFILE.degree} at {PROFILE.university} (<strong className="text-slate-200">{PROFILE.cgpa} CGPA</strong>).
@@ -591,12 +793,12 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 1.08 }}
               className="flex flex-wrap items-center gap-3 mt-8"
             >
               <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
                 href="#work"
                 className="btn-shimmer group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-400 text-[#06090E] font-semibold text-sm shadow-lg shadow-amber-500/20"
               >
@@ -604,8 +806,8 @@ export default function App() {
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </motion.a>
               <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
                 href={PROFILE.resume}
                 download
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full obsidian-card text-slate-100 font-semibold text-sm hover:border-teal-400/50 hover:text-teal-200 transition-colors"
@@ -623,7 +825,7 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.55 }}
+              transition={{ delay: 1.18 }}
               className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-8 font-mono-code text-xs text-slate-400"
             >
               <span className="inline-flex items-center gap-1.5">
@@ -636,26 +838,26 @@ export default function App() {
             </motion.div>
           </div>
 
-          {/* Right Interactive 3D Parallax Card */}
+          {/* Right Interactive Quantum Card */}
           <motion.div
             style={{ y: heroCardY }}
             initial={{ opacity: 0, scale: 0.92, y: 26 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
             <TiltCard
-              spotlightColor="rgba(20, 184, 166, 0.2)"
+              spotlightColor="rgba(20, 184, 166, 0.22)"
               className="obsidian-card obsidian-card-hover rounded-3xl p-6 sm:p-7"
             >
               <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-teal-400 via-amber-400 to-teal-400" />
               <div className="relative z-10">
                 <QuantumEmblem />
-                <div className="grid grid-cols-2 gap-3 mt-4">
+                <div className="grid grid-cols-2 gap-3 mt-1">
                   {HERO_METRICS.map((m) => (
                     <div
                       key={m.label}
-                      className="rounded-2xl bg-[#06090E]/75 border border-slate-800/80 px-4 py-3.5 hover:border-slate-700 transition-colors"
+                      className="rounded-2xl bg-[#06090E]/75 border border-slate-800/80 px-4 py-3.5 hover:border-amber-400/35 transition-colors"
                     >
                       <div
                         className={`font-display text-2xl font-bold tracking-tight ${
@@ -683,12 +885,20 @@ export default function App() {
         <TechMarquee />
 
         {/* ── Interactive 3D Bento Project Grid ── */}
-        <section id="work" className="mb-28 sm:mb-36 scroll-mt-28">
+        <section id="work" className="relative mb-28 sm:mb-36 scroll-mt-28">
+          <motion.span
+            style={{ y: ghostY1 }}
+            aria-hidden="true"
+            className="ghost-num hidden sm:block absolute -top-16 -left-4 text-[9rem] font-bold leading-none"
+          >
+            01
+          </motion.span>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10"
+            className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10"
           >
             <div>
               <p className="font-mono-code text-[11px] uppercase tracking-[0.25em] text-amber-400 mb-2">
@@ -704,6 +914,7 @@ export default function App() {
                 const active = activeCategory === cat;
                 return (
                   <button
+                    type="button"
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
                     className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
@@ -724,19 +935,93 @@ export default function App() {
             </div>
           </motion.div>
 
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <motion.div layout className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => {
                 const ac = accentClasses(project.accent);
                 const isSpotlight = project.featured && activeCategory === "All";
+
+                if (isSpotlight) {
+                  return (
+                    <motion.div
+                      key={project.id}
+                      layout
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      onClick={() => setSelectedProject(project)}
+                      className="md:col-span-2 spotlight-border relative rounded-[1.55rem] p-[1.5px] overflow-hidden cursor-pointer group"
+                    >
+                      <div className="spotlight-border-inner p-6 sm:p-8 h-full">
+                        <div className="relative z-10 flex flex-col h-full">
+                          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div className="flex items-center gap-3">
+                              <div className="p-2.5 rounded-xl bg-slate-900/90 border border-amber-500/35 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                                {getProjectIcon(project.id)}
+                              </div>
+                              <span className="font-mono-code text-[11px] font-semibold tracking-widest text-amber-300/80">
+                                {project.index} · FEATURED · {project.category.toUpperCase()}
+                              </span>
+                            </div>
+                            <span className={`font-mono-code text-[10px] font-semibold tracking-wider px-3 py-1 rounded-full border ${ac.pill}`}>
+                              {project.badge}
+                            </span>
+                          </div>
+
+                          <div className="md:grid md:grid-cols-12 md:gap-8 md:items-center">
+                            <div className="md:col-span-7">
+                              <h3 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight group-hover:text-amber-200 transition-colors">
+                                {project.title}
+                              </h3>
+                              <p className={`text-xs font-mono-code mt-1.5 ${ac.text}`}>{project.tagline}</p>
+                              <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed mt-4">{project.summary}</p>
+                            </div>
+                            <div className="md:col-span-5 mt-5 md:mt-0 rounded-2xl bg-[#06090E]/80 border border-slate-800/90 p-5">
+                              <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-amber-400 mb-3">
+                                Spotlight Highlights
+                              </p>
+                              <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                                {project.highlights.map((h) => (
+                                  <li key={h} className="flex items-start gap-2">
+                                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                    <span>{h}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.tech.map((t) => (
+                                <span
+                                  key={t}
+                                  className="font-mono-code text-[10.5px] px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-slate-300"
+                                >
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="flex items-center gap-4 font-mono-code text-xs" onClick={(e) => e.stopPropagation()}>
+                              <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 transition-colors">
+                                <Github className="w-3.5 h-3.5" /> View Code
+                              </a>
+                              <span className="text-slate-500">Click card for details →</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                }
+
                 return (
                   <TiltCard
                     key={project.id}
                     spotlightColor={ac.spot}
                     onClick={() => setSelectedProject(project)}
-                    className={`obsidian-card obsidian-card-hover rounded-3xl p-6 sm:p-7 cursor-pointer group flex flex-col ${
-                      isSpotlight ? "md:col-span-2" : ""
-                    }`}
+                    className="obsidian-card obsidian-card-hover rounded-3xl p-6 sm:p-7 cursor-pointer group flex flex-col"
                   >
                     <div
                       className={`absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-br ${ac.glow} blur-3xl opacity-55 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
@@ -753,42 +1038,16 @@ export default function App() {
                             {project.index} · {project.category.toUpperCase()}
                           </span>
                         </div>
-                        <span
-                          className={`font-mono-code text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-full border ${ac.pill}`}
-                        >
+                        <span className={`font-mono-code text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-full border ${ac.pill}`}>
                           {project.badge}
                         </span>
                       </div>
 
-                      <div className={isSpotlight ? "md:grid md:grid-cols-12 md:gap-8 md:items-center" : ""}>
-                        <div className={isSpotlight ? "md:col-span-7" : ""}>
-                          <h3 className="font-display text-2xl sm:text-[26px] font-bold text-white tracking-tight group-hover:text-amber-200 transition-colors">
-                            {project.title}
-                          </h3>
-                          <p className={`text-xs font-mono-code mt-1 ${ac.text}`}>
-                            {project.tagline}
-                          </p>
-                          <p className="text-slate-300/90 text-sm leading-relaxed mt-3.5">
-                            {project.summary}
-                          </p>
-                        </div>
-
-                        {isSpotlight && (
-                          <div className="md:col-span-5 mt-5 md:mt-0 rounded-2xl bg-[#06090E]/70 border border-slate-800/80 p-5">
-                            <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-amber-400 mb-3">
-                              Spotlight Highlights
-                            </p>
-                            <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
-                              {project.highlights.map((h) => (
-                                <li key={h} className="flex items-start gap-2">
-                                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                                  <span>{h}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
+                      <h3 className="font-display text-2xl sm:text-[26px] font-bold text-white tracking-tight group-hover:text-amber-200 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className={`text-xs font-mono-code mt-1 ${ac.text}`}>{project.tagline}</p>
+                      <p className="text-slate-300/90 text-sm leading-relaxed mt-3.5">{project.summary}</p>
 
                       <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-1.5">
@@ -806,21 +1065,11 @@ export default function App() {
                           className="flex items-center gap-3 font-mono-code text-xs"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-slate-300 hover:text-amber-300 transition-colors"
-                          >
+                          <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-slate-300 hover:text-amber-300 transition-colors">
                             <Github className="w-3.5 h-3.5" /> Code
                           </a>
                           {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-teal-300 hover:text-teal-200 transition-colors"
-                            >
+                            <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-teal-300 hover:text-teal-200 transition-colors">
                               <ExternalLink className="w-3.5 h-3.5" /> Demo
                             </a>
                           )}
@@ -833,16 +1082,25 @@ export default function App() {
             </AnimatePresence>
           </motion.div>
           <p className="text-center font-mono-code text-[11px] text-slate-500 mt-6">
-            Hover for 3D tilt · Click any card for highlights &amp; links.
+            Click anywhere for spark pulses · Hover cards for 3D tilt · Click cards to flip through details.
           </p>
         </section>
 
         {/* ── Experience & Research ── */}
-        <section id="experience" className="mb-28 sm:mb-36 scroll-mt-28">
+        <section id="experience" className="relative mb-28 sm:mb-36 scroll-mt-28">
+          <motion.span
+            style={{ y: ghostY2 }}
+            aria-hidden="true"
+            className="ghost-num hidden sm:block absolute -top-16 -left-4 text-[9rem] font-bold leading-none"
+          >
+            02
+          </motion.span>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
+            className="relative z-10"
           >
             <p className="font-mono-code text-[11px] uppercase tracking-[0.25em] text-teal-400 mb-2">
               02 / Experience &amp; Research
@@ -852,7 +1110,7 @@ export default function App() {
             </h2>
           </motion.div>
 
-          <div className="grid lg:grid-cols-12 gap-6">
+          <div className="relative z-10 grid lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 space-y-6">
               {EXPERIENCE.map((item) => (
                 <TiltCard
@@ -948,7 +1206,7 @@ export default function App() {
                     {group.items.map((item) => (
                       <motion.span
                         key={item}
-                        whileHover={{ y: -3, scale: 1.05 }}
+                        whileHover={{ y: -3, scale: 1.06 }}
                         className={`font-mono-code text-xs px-3 py-1.5 rounded-xl border transition-colors cursor-default ${
                           item.startsWith("Python (")
                             ? "bg-amber-400/15 border-amber-400/50 text-amber-200 font-semibold shadow-sm shadow-amber-500/20"
@@ -981,16 +1239,14 @@ export default function App() {
               {CREDENTIALS.map((cred) => (
                 <motion.li
                   key={cred.title}
-                  whileHover={{ x: 4 }}
+                  whileHover={{ x: 5 }}
                   className={`rounded-2xl p-4 border transition-colors ${
                     cred.highlight
                       ? "bg-amber-500/10 border-amber-500/35 hover:border-amber-400/70"
                       : "bg-[#06090E]/75 border-slate-800/90 hover:border-slate-700"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-white leading-snug">
-                    {cred.title}
-                  </p>
+                  <p className="text-sm font-semibold text-white leading-snug">{cred.title}</p>
                   <p
                     className={`font-mono-code text-[11px] mt-1 ${
                       cred.highlight ? "text-amber-300" : "text-slate-400"
@@ -1033,22 +1289,38 @@ export default function App() {
 
             <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
               <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
                 href={`mailto:${PROFILE.email}`}
                 className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-400 text-[#06090E] font-semibold text-sm shadow-lg shadow-amber-500/20"
               >
                 <Mail className="w-4 h-4" /> {PROFILE.email}
               </motion.a>
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-semibold text-sm hover:border-teal-400/50 hover:text-teal-200 transition-colors cursor-pointer"
-              >
-                {copied ? <Check className="w-4 h-4 text-teal-400" /> : <Copy className="w-4 h-4" />}
-                {copied ? "Copied!" : "Copy Email"}
-              </motion.button>
+
+              <div className="relative">
+                <AnimatePresence>
+                  {copyPulse > 0 && (
+                    <motion.span
+                      key={copyPulse}
+                      initial={{ scale: 0.8, opacity: 0.8 }}
+                      animate={{ scale: 1.9, opacity: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.6 }}
+                      className="absolute inset-0 rounded-full border-2 border-teal-400 pointer-events-none"
+                    />
+                  )}
+                </AnimatePresence>
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-semibold text-sm hover:border-teal-400/50 hover:text-teal-200 transition-colors cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4 text-teal-400" /> : <Copy className="w-4 h-4" />}
+                  {copied ? "Copied!" : "Copy Email"}
+                </motion.button>
+              </div>
             </div>
 
             <div className="flex items-center justify-center gap-4 mt-8">
@@ -1081,6 +1353,7 @@ export default function App() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onStep={handleStepProject}
       />
     </div>
   );

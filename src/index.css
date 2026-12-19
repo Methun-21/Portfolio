@@ -195,10 +195,62 @@
   font-family: var(--font-mono);
 }
 
+.orbit-cw-fast {
+  transform-origin: center;
+  animation: spinCW 6s linear infinite;
+}
+
+.orbit-ccw-fast {
+  transform-origin: center;
+  animation: spinCCW 4.5s linear infinite;
+}
+
+/* ── Animated border conic glow on spotlight card ── */
+@keyframes borderTrace {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spotlight-border::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(245, 158, 11, 0.55) 45deg,
+    rgba(20, 184, 166, 0.5) 90deg,
+    transparent 140deg,
+    transparent 360deg
+  );
+  animation: borderTrace 9s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-border-inner {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(165deg, rgba(16, 22, 34, 0.94) 0%, rgba(9, 13, 20, 0.96) 100%);
+  border-radius: 1.44rem;
+}
+
+/* ── Ghost parallax section number ── */
+.ghost-num {
+  font-family: var(--font-display);
+  -webkit-text-stroke: 1px rgba(148, 163, 184, 0.14);
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb,
   .orbit-cw,
   .orbit-ccw,
+  .orbit-cw-fast,
+  .orbit-ccw-fast,
+  .spotlight-border::before,
   .float-chip-1,
   .float-chip-2,
   .float-chip-3,
