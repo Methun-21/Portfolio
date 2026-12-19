@@ -39,11 +39,42 @@ export const PROFILE = {
   resume: "/resume.pdf",
 };
 
+export const ROTATING_ROLES = [
+  "Python ML Engineer",
+  "Apple SSC '26 Winner",
+  "iOS SwiftUI Developer",
+  "NLP & Causal AI Builder",
+];
+
 export const HERO_METRICS = [
-  { value: "9.54", label: "CGPA / 10", tone: "amber" as const },
-  { value: "'26", label: "Apple SSC Winner", tone: "amber" as const },
-  { value: "Python", label: "Primary Stack", tone: "teal" as const },
-  { value: "8+", label: "Shipped Projects", tone: "teal" as const },
+  { target: 9.54, decimals: 2, suffix: "", label: "CGPA / 10", tone: "amber" as const },
+  { text: "'26", label: "Apple SSC Winner", tone: "amber" as const },
+  { text: "Python", label: "Primary Stack", tone: "teal" as const },
+  { target: 7, decimals: 0, suffix: "", label: "Featured Builds", tone: "teal" as const },
+];
+
+export const MARQUEE_ROW_1 = [
+  "Python",
+  "SwiftUI",
+  "PyTorch",
+  "LightGBM",
+  "FastAPI",
+  "Sentence-BERT",
+  "spaCy NER",
+  "DoWhy",
+  "Flower FL",
+];
+
+export const MARQUEE_ROW_2 = [
+  "React",
+  "TypeScript",
+  "Flask",
+  "XGBoost",
+  "MySQL",
+  "SQLite",
+  "Snowflake",
+  "GitHub Actions",
+  "Plotly",
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -91,15 +122,15 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Zero-Duplicate Queue & DAG Workflow Engine",
     category: "Systems",
     accent: "amber",
-    badge: "POSTGRES SKIP LOCKED",
+    badge: "SKIP LOCKED · DAGS",
     summary:
-      "Production-inspired background job scheduling platform using PostgreSQL as a transactional queue store with advisory locks, atomic worker claiming, and a real-time monitoring dashboard.",
+      "Production-inspired background job scheduling platform backed by a transactional SQL queue store with advisory locks, atomic worker claiming, and a real-time monitoring dashboard.",
     highlights: [
       "Atomic job claiming with SELECT FOR UPDATE SKIP LOCKED eliminates duplicate execution under concurrency.",
-      "Enforces queue-level max_concurrency via transaction-scoped PostgreSQL advisory locks.",
+      "Enforces queue-level max_concurrency via transaction-scoped advisory locks.",
       "Supports multi-parent DAG workflows with DFS cycle detection, recurring cron templates, and audit logs.",
     ],
-    tech: ["Python", "FastAPI", "PostgreSQL", "React", "WebSockets"],
+    tech: ["Python", "FastAPI", "SQL", "React", "WebSockets"],
     github: "https://github.com/Methun-21/JobScheduler",
   },
   {
@@ -175,25 +206,6 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React", "TypeScript", "Flask", "MySQL", "Tailwind CSS"],
     github: "https://github.com/Methun-21/Lost_and_found",
   },
-  {
-    id: "task-flow",
-    index: "08",
-    title: "Task Flow",
-    tagline: "Modern Productivity & Task Tracker",
-    category: "Full-Stack",
-    accent: "amber",
-    badge: "LIVE ON PAGES",
-    summary:
-      "Sleek, responsive task management web application with live completion statistics, Today / Completed / All filtering, and persistent client-side storage.",
-    highlights: [
-      "Create, edit, complete, and filter tasks with instant visual progress tracking.",
-      "Accessible, responsive UI crafted with Shadcn UI primitives and Tailwind CSS.",
-      "Deployed live on GitHub Pages with clean build and ESLint configuration.",
-    ],
-    tech: ["React", "Vite", "Tailwind CSS", "Shadcn UI"],
-    github: "https://github.com/Methun-21/Task-Manager",
-    live: "https://methun-21.github.io/Task-Manager/",
-  },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -231,7 +243,7 @@ export const STACK_GROUPS = [
   {
     label: "Backend & Data",
     accent: "amber" as const,
-    items: ["FastAPI", "Flask", "PostgreSQL", "MySQL", "SQLite", "Snowflake", "Pytest"],
+    items: ["FastAPI", "Flask", "MySQL", "SQLite", "Snowflake", "Pytest"],
   },
   {
     label: "Frontend, Apple & MLOps",
