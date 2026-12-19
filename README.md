@@ -1,3 +1,13 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1020,55:0E3A5C,100:00D4FF&height=190&section=header&text=Methunraj%20A%20%E2%80%94%20Portfolio&fontSize=42&fontColor=E6EDF7&fontAlignY=38&desc=React%2019%20%C2%B7%20Vite%206%20%C2%B7%20TypeScript%20%C2%B7%20Tailwind%20v4&descSize=16&descAlignY=58&animation=fadeIn" width="100%" alt="Methunraj A — Portfolio"/>
+
+</div>
+
+<div align="center">
+<a href="https://portfolio-methun-21s-projects.vercel.app"><img src="https://img.shields.io/badge/Live_Site-Visit_Portfolio-00D4FF?style=for-the-badge&logo=vercel&logoColor=05070D" alt="Live Site"/></a>
+</div>
+
 # Developer Portfolio — Methunraj A
 
 Personal developer portfolio showcasing my projects, research, internships, certifications, and **Apple Swift Student Challenge 2026** win. Built with **React 19**, **Vite 6**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
